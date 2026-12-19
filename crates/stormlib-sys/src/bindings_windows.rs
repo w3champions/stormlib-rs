@@ -13178,7 +13178,7 @@ fn bindgen_test_layout__AppBarData() {
   );
 }
 pub type PAPPBARDATA = *mut _AppBarData;
-extern "C" {
+unsafe extern "C" {
   pub fn SHAppBarMessage(dwMessage: DWORD, pData: PAPPBARDATA) -> UINT_PTR;
 }
 pub type FILEOP_FLAGS = WORD;
@@ -13401,13 +13401,13 @@ fn bindgen_test_layout__SHFILEOPSTRUCTW() {
 pub type SHFILEOPSTRUCTW = _SHFILEOPSTRUCTW;
 pub type LPSHFILEOPSTRUCTW = *mut _SHFILEOPSTRUCTW;
 pub type SHFILEOPSTRUCT = SHFILEOPSTRUCTW;
-extern "C" {
+unsafe extern "C" {
   pub fn SHFileOperationA(lpFileOp: LPSHFILEOPSTRUCTA) -> ::std::os::raw::c_int;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHFileOperationW(lpFileOp: LPSHFILEOPSTRUCTW) -> ::std::os::raw::c_int;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHFreeNameMappings(hNameMappings: HANDLE);
 }
 #[repr(C)]
@@ -14144,10 +14144,10 @@ fn bindgen_test_layout__SHCREATEPROCESSINFOW() {
 }
 pub type SHCREATEPROCESSINFOW = _SHCREATEPROCESSINFOW;
 pub type PSHCREATEPROCESSINFOW = *mut _SHCREATEPROCESSINFOW;
-extern "C" {
+unsafe extern "C" {
   pub fn SHCreateProcessAsUserW(pscpi: PSHCREATEPROCESSINFOW) -> BOOL;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHEvaluateSystemCommandTemplate(
     pszCmdTemplate: PCWSTR,
     ppszApplication: *mut PWSTR,
@@ -14209,16 +14209,16 @@ fn bindgen_test_layout__SHQUERYRBINFO() {
 }
 pub type SHQUERYRBINFO = _SHQUERYRBINFO;
 pub type LPSHQUERYRBINFO = *mut _SHQUERYRBINFO;
-extern "C" {
+unsafe extern "C" {
   pub fn SHQueryRecycleBinA(pszRootPath: LPCSTR, pSHQueryRBInfo: LPSHQUERYRBINFO) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHQueryRecycleBinW(pszRootPath: LPCWSTR, pSHQueryRBInfo: LPSHQUERYRBINFO) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHEmptyRecycleBinA(hwnd: HWND, pszRootPath: LPCSTR, dwFlags: DWORD) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHEmptyRecycleBinW(hwnd: HWND, pszRootPath: LPCWSTR, dwFlags: DWORD) -> HRESULT;
 }
 pub const QUERY_USER_NOTIFICATION_STATE_QUNS_NOT_PRESENT: QUERY_USER_NOTIFICATION_STATE = 1;
@@ -14231,10 +14231,10 @@ pub const QUERY_USER_NOTIFICATION_STATE_QUNS_ACCEPTS_NOTIFICATIONS: QUERY_USER_N
 pub const QUERY_USER_NOTIFICATION_STATE_QUNS_QUIET_TIME: QUERY_USER_NOTIFICATION_STATE = 6;
 pub const QUERY_USER_NOTIFICATION_STATE_QUNS_APP: QUERY_USER_NOTIFICATION_STATE = 7;
 pub type QUERY_USER_NOTIFICATION_STATE = ::std::os::raw::c_int;
-extern "C" {
+unsafe extern "C" {
   pub fn SHQueryUserNotificationState(pquns: *mut QUERY_USER_NOTIFICATION_STATE) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetPropertyStoreForWindow(
     hwnd: HWND,
     riid: *const IID,
@@ -14392,7 +14392,7 @@ fn bindgen_test_layout__SHFILEINFOW() {
 }
 pub type SHFILEINFOW = _SHFILEINFOW;
 pub type SHFILEINFO = SHFILEINFOW;
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetFileInfoA(
     pszPath: LPCSTR,
     dwFileAttributes: DWORD,
@@ -14401,7 +14401,7 @@ extern "C" {
     uFlags: UINT,
   ) -> DWORD_PTR;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetFileInfoW(
     pszPath: LPCWSTR,
     dwFileAttributes: DWORD,
@@ -14580,14 +14580,14 @@ pub const SHSTOCKICONID_SIID_MEDIABDRE: SHSTOCKICONID = 139;
 pub const SHSTOCKICONID_SIID_CLUSTEREDDRIVE: SHSTOCKICONID = 140;
 pub const SHSTOCKICONID_SIID_MAX_ICONS: SHSTOCKICONID = 181;
 pub type SHSTOCKICONID = ::std::os::raw::c_int;
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetStockIconInfo(
     siid: SHSTOCKICONID,
     uFlags: UINT,
     psii: *mut SHSTOCKICONINFO,
   ) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetDiskFreeSpaceExA(
     pszDirectoryName: LPCSTR,
     pulFreeBytesAvailableToCaller: *mut ULARGE_INTEGER,
@@ -14595,7 +14595,7 @@ extern "C" {
     pulTotalNumberOfFreeBytes: *mut ULARGE_INTEGER,
   ) -> BOOL;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetDiskFreeSpaceExW(
     pszDirectoryName: LPCWSTR,
     pulFreeBytesAvailableToCaller: *mut ULARGE_INTEGER,
@@ -14603,7 +14603,7 @@ extern "C" {
     pulTotalNumberOfFreeBytes: *mut ULARGE_INTEGER,
   ) -> BOOL;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetNewLinkInfoA(
     pszLinkTo: LPCSTR,
     pszDir: LPCSTR,
@@ -14612,7 +14612,7 @@ extern "C" {
     uFlags: UINT,
   ) -> BOOL;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetNewLinkInfoW(
     pszLinkTo: LPCWSTR,
     pszDir: LPCWSTR,
@@ -14621,7 +14621,7 @@ extern "C" {
     uFlags: UINT,
   ) -> BOOL;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHInvokePrinterCommandA(
     hwnd: HWND,
     uAction: UINT,
@@ -14630,7 +14630,7 @@ extern "C" {
     fModal: BOOL,
   ) -> BOOL;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHInvokePrinterCommandW(
     hwnd: HWND,
     uAction: UINT,
@@ -14639,23 +14639,23 @@ extern "C" {
     fModal: BOOL,
   ) -> BOOL;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHLoadNonloadedIconOverlayIdentifiers() -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHIsFileAvailableOffline(pwszPath: PCWSTR, pdwStatus: *mut DWORD) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHSetLocalizedName(
     pszPath: PCWSTR,
     pszResModule: PCWSTR,
     idsRes: ::std::os::raw::c_int,
   ) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHRemoveLocalizedName(pszPath: PCWSTR) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetLocalizedName(
     pszPath: PCWSTR,
     pszResModule: PWSTR,
@@ -14663,7 +14663,7 @@ extern "C" {
     pidsRes: *mut ::std::os::raw::c_int,
   ) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHEnumerateUnreadMailAccountsA(
     hKeyUser: HKEY,
     dwIndex: DWORD,
@@ -14671,7 +14671,7 @@ extern "C" {
     cchMailAddress: ::std::os::raw::c_int,
   ) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHEnumerateUnreadMailAccountsW(
     hKeyUser: HKEY,
     dwIndex: DWORD,
@@ -14679,7 +14679,7 @@ extern "C" {
     cchMailAddress: ::std::os::raw::c_int,
   ) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetUnreadMailCountA(
     hKeyUser: HKEY,
     pszMailAddress: LPCSTR,
@@ -14689,7 +14689,7 @@ extern "C" {
     cchShellExecuteCommand: ::std::os::raw::c_int,
   ) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetUnreadMailCountW(
     hKeyUser: HKEY,
     pszMailAddress: LPCWSTR,
@@ -14699,31 +14699,31 @@ extern "C" {
     cchShellExecuteCommand: ::std::os::raw::c_int,
   ) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHSetUnreadMailCountA(
     pszMailAddress: LPCSTR,
     dwCount: DWORD,
     pszShellExecuteCommand: LPCSTR,
   ) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHSetUnreadMailCountW(
     pszMailAddress: LPCWSTR,
     dwCount: DWORD,
     pszShellExecuteCommand: LPCWSTR,
   ) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHTestTokenMembership(hToken: HANDLE, ulRID: ULONG) -> BOOL;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetImageList(
     iImageList: ::std::os::raw::c_int,
     riid: *const IID,
     ppvObj: *mut *mut ::std::os::raw::c_void,
   ) -> HRESULT;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SHGetDriveMedia(pszDrive: PCWSTR, pdwMediaContent: *mut DWORD) -> HRESULT;
 }
 pub type u_short = ::std::os::raw::c_ushort;
@@ -33423,7 +33423,7 @@ pub type SCARDCONTEXT = ULONG_PTR;
 pub type LPSCARDCONTEXT = *mut SCARDCONTEXT;
 pub type SCARDHANDLE = ULONG_PTR;
 pub type LPSCARDHANDLE = *mut SCARDHANDLE;
-extern "C" {
+unsafe extern "C" {
   pub fn SCardEstablishContext(
     dwScope: DWORD,
     pvReserved1: LPCVOID,
@@ -33431,27 +33431,27 @@ extern "C" {
     phContext: LPSCARDCONTEXT,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardReleaseContext(hContext: SCARDCONTEXT) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardIsValidContext(hContext: SCARDCONTEXT) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardListReaderGroupsA(
     hContext: SCARDCONTEXT,
     mszGroups: LPSTR,
     pcchGroups: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardListReaderGroupsW(
     hContext: SCARDCONTEXT,
     mszGroups: LPWSTR,
     pcchGroups: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardListReadersA(
     hContext: SCARDCONTEXT,
     mszGroups: LPCSTR,
@@ -33459,7 +33459,7 @@ extern "C" {
     pcchReaders: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardListReadersW(
     hContext: SCARDCONTEXT,
     mszGroups: LPCWSTR,
@@ -33467,7 +33467,7 @@ extern "C" {
     pcchReaders: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardListCardsA(
     hContext: SCARDCONTEXT,
     pbAtr: LPCBYTE,
@@ -33477,7 +33477,7 @@ extern "C" {
     pcchCards: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardListCardsW(
     hContext: SCARDCONTEXT,
     pbAtr: LPCBYTE,
@@ -33487,7 +33487,7 @@ extern "C" {
     pcchCards: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardListInterfacesA(
     hContext: SCARDCONTEXT,
     szCard: LPCSTR,
@@ -33495,7 +33495,7 @@ extern "C" {
     pcguidInterfaces: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardListInterfacesW(
     hContext: SCARDCONTEXT,
     szCard: LPCWSTR,
@@ -33503,21 +33503,21 @@ extern "C" {
     pcguidInterfaces: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetProviderIdA(
     hContext: SCARDCONTEXT,
     szCard: LPCSTR,
     pguidProviderId: LPGUID,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetProviderIdW(
     hContext: SCARDCONTEXT,
     szCard: LPCWSTR,
     pguidProviderId: LPGUID,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetCardTypeProviderNameA(
     hContext: SCARDCONTEXT,
     szCardName: LPCSTR,
@@ -33526,7 +33526,7 @@ extern "C" {
     pcchProvider: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetCardTypeProviderNameW(
     hContext: SCARDCONTEXT,
     szCardName: LPCWSTR,
@@ -33535,67 +33535,67 @@ extern "C" {
     pcchProvider: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardIntroduceReaderGroupA(hContext: SCARDCONTEXT, szGroupName: LPCSTR) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardIntroduceReaderGroupW(hContext: SCARDCONTEXT, szGroupName: LPCWSTR) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardForgetReaderGroupA(hContext: SCARDCONTEXT, szGroupName: LPCSTR) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardForgetReaderGroupW(hContext: SCARDCONTEXT, szGroupName: LPCWSTR) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardIntroduceReaderA(
     hContext: SCARDCONTEXT,
     szReaderName: LPCSTR,
     szDeviceName: LPCSTR,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardIntroduceReaderW(
     hContext: SCARDCONTEXT,
     szReaderName: LPCWSTR,
     szDeviceName: LPCWSTR,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardForgetReaderA(hContext: SCARDCONTEXT, szReaderName: LPCSTR) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardForgetReaderW(hContext: SCARDCONTEXT, szReaderName: LPCWSTR) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardAddReaderToGroupA(
     hContext: SCARDCONTEXT,
     szReaderName: LPCSTR,
     szGroupName: LPCSTR,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardAddReaderToGroupW(
     hContext: SCARDCONTEXT,
     szReaderName: LPCWSTR,
     szGroupName: LPCWSTR,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardRemoveReaderFromGroupA(
     hContext: SCARDCONTEXT,
     szReaderName: LPCSTR,
     szGroupName: LPCSTR,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardRemoveReaderFromGroupW(
     hContext: SCARDCONTEXT,
     szReaderName: LPCWSTR,
     szGroupName: LPCWSTR,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardIntroduceCardTypeA(
     hContext: SCARDCONTEXT,
     szCardName: LPCSTR,
@@ -33607,7 +33607,7 @@ extern "C" {
     cbAtrLen: DWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardIntroduceCardTypeW(
     hContext: SCARDCONTEXT,
     szCardName: LPCWSTR,
@@ -33619,7 +33619,7 @@ extern "C" {
     cbAtrLen: DWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardSetCardTypeProviderNameA(
     hContext: SCARDCONTEXT,
     szCardName: LPCSTR,
@@ -33627,7 +33627,7 @@ extern "C" {
     szProvider: LPCSTR,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardSetCardTypeProviderNameW(
     hContext: SCARDCONTEXT,
     szCardName: LPCWSTR,
@@ -33635,19 +33635,19 @@ extern "C" {
     szProvider: LPCWSTR,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardForgetCardTypeA(hContext: SCARDCONTEXT, szCardName: LPCSTR) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardForgetCardTypeW(hContext: SCARDCONTEXT, szCardName: LPCWSTR) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardFreeMemory(hContext: SCARDCONTEXT, pvMem: LPCVOID) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardAccessStartedEvent() -> HANDLE;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardReleaseStartedEvent();
 }
 #[repr(C)]
@@ -33823,7 +33823,7 @@ fn bindgen_test_layout_SCARD_READERSTATEW() {
 }
 pub type LPSCARD_READERSTATEW = *mut SCARD_READERSTATEW;
 pub type SCARD_READERSTATE = SCARD_READERSTATEW;
-extern "C" {
+unsafe extern "C" {
   pub fn SCardLocateCardsA(
     hContext: SCARDCONTEXT,
     mszCards: LPCSTR,
@@ -33831,7 +33831,7 @@ extern "C" {
     cReaders: DWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardLocateCardsW(
     hContext: SCARDCONTEXT,
     mszCards: LPCWSTR,
@@ -33893,7 +33893,7 @@ fn bindgen_test_layout__SCARD_ATRMASK() {
 }
 pub type SCARD_ATRMASK = _SCARD_ATRMASK;
 pub type LPSCARD_ATRMASK = *mut _SCARD_ATRMASK;
-extern "C" {
+unsafe extern "C" {
   pub fn SCardLocateCardsByATRA(
     hContext: SCARDCONTEXT,
     rgAtrMasks: LPSCARD_ATRMASK,
@@ -33902,7 +33902,7 @@ extern "C" {
     cReaders: DWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardLocateCardsByATRW(
     hContext: SCARDCONTEXT,
     rgAtrMasks: LPSCARD_ATRMASK,
@@ -33911,7 +33911,7 @@ extern "C" {
     cReaders: DWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetStatusChangeA(
     hContext: SCARDCONTEXT,
     dwTimeout: DWORD,
@@ -33919,7 +33919,7 @@ extern "C" {
     cReaders: DWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetStatusChangeW(
     hContext: SCARDCONTEXT,
     dwTimeout: DWORD,
@@ -33927,10 +33927,10 @@ extern "C" {
     cReaders: DWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardCancel(hContext: SCARDCONTEXT) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardConnectA(
     hContext: SCARDCONTEXT,
     szReader: LPCSTR,
@@ -33940,7 +33940,7 @@ extern "C" {
     pdwActiveProtocol: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardConnectW(
     hContext: SCARDCONTEXT,
     szReader: LPCWSTR,
@@ -33950,7 +33950,7 @@ extern "C" {
     pdwActiveProtocol: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardReconnect(
     hCard: SCARDHANDLE,
     dwShareMode: DWORD,
@@ -33959,19 +33959,19 @@ extern "C" {
     pdwActiveProtocol: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardDisconnect(hCard: SCARDHANDLE, dwDisposition: DWORD) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardBeginTransaction(hCard: SCARDHANDLE) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardEndTransaction(hCard: SCARDHANDLE, dwDisposition: DWORD) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardCancelTransaction(hCard: SCARDHANDLE) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardState(
     hCard: SCARDHANDLE,
     pdwState: LPDWORD,
@@ -33980,7 +33980,7 @@ extern "C" {
     pcbAtrLen: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardStatusA(
     hCard: SCARDHANDLE,
     mszReaderNames: LPSTR,
@@ -33991,7 +33991,7 @@ extern "C" {
     pcbAtrLen: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardStatusW(
     hCard: SCARDHANDLE,
     mszReaderNames: LPWSTR,
@@ -34002,7 +34002,7 @@ extern "C" {
     pcbAtrLen: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardTransmit(
     hCard: SCARDHANDLE,
     pioSendPci: LPCSCARD_IO_REQUEST,
@@ -34013,10 +34013,10 @@ extern "C" {
     pcbRecvLength: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetTransmitCount(hCard: SCARDHANDLE, pcTransmitCount: LPDWORD) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardControl(
     hCard: SCARDHANDLE,
     dwControlCode: DWORD,
@@ -34027,7 +34027,7 @@ extern "C" {
     lpBytesReturned: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetAttrib(
     hCard: SCARDHANDLE,
     dwAttrId: DWORD,
@@ -34035,7 +34035,7 @@ extern "C" {
     pcbAttrLen: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardSetAttrib(
     hCard: SCARDHANDLE,
     dwAttrId: DWORD,
@@ -34818,16 +34818,16 @@ fn bindgen_test_layout_OPENCARDNAME_EXW() {
   );
 }
 pub type LPOPENCARDNAME_EXW = *mut OPENCARDNAME_EXW;
-extern "C" {
+unsafe extern "C" {
   pub fn SCardUIDlgSelectCardA(arg1: LPOPENCARDNAME_EXA) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardUIDlgSelectCardW(arg1: LPOPENCARDNAME_EXW) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardDlgExtendedError() -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardReadCacheA(
     hContext: SCARDCONTEXT,
     CardIdentifier: *mut UUID,
@@ -34837,7 +34837,7 @@ extern "C" {
     DataLen: *mut DWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardReadCacheW(
     hContext: SCARDCONTEXT,
     CardIdentifier: *mut UUID,
@@ -34847,7 +34847,7 @@ extern "C" {
     DataLen: *mut DWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardWriteCacheA(
     hContext: SCARDCONTEXT,
     CardIdentifier: *mut UUID,
@@ -34857,7 +34857,7 @@ extern "C" {
     DataLen: DWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardWriteCacheW(
     hContext: SCARDCONTEXT,
     CardIdentifier: *mut UUID,
@@ -34867,7 +34867,7 @@ extern "C" {
     DataLen: DWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetReaderIconA(
     hContext: SCARDCONTEXT,
     szReaderName: LPCSTR,
@@ -34875,7 +34875,7 @@ extern "C" {
     pcbIcon: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetReaderIconW(
     hContext: SCARDCONTEXT,
     szReaderName: LPCWSTR,
@@ -34883,21 +34883,21 @@ extern "C" {
     pcbIcon: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetDeviceTypeIdA(
     hContext: SCARDCONTEXT,
     szReaderName: LPCSTR,
     pdwDeviceTypeId: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetDeviceTypeIdW(
     hContext: SCARDCONTEXT,
     szReaderName: LPCWSTR,
     pdwDeviceTypeId: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetReaderDeviceInstanceIdA(
     hContext: SCARDCONTEXT,
     szReaderName: LPCSTR,
@@ -34905,7 +34905,7 @@ extern "C" {
     pcchDeviceInstanceId: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardGetReaderDeviceInstanceIdW(
     hContext: SCARDCONTEXT,
     szReaderName: LPCWSTR,
@@ -34913,7 +34913,7 @@ extern "C" {
     pcchDeviceInstanceId: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardListReadersWithDeviceInstanceIdA(
     hContext: SCARDCONTEXT,
     szDeviceInstanceId: LPCSTR,
@@ -34921,7 +34921,7 @@ extern "C" {
     pcchReaders: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardListReadersWithDeviceInstanceIdW(
     hContext: SCARDCONTEXT,
     szDeviceInstanceId: LPCWSTR,
@@ -34929,7 +34929,7 @@ extern "C" {
     pcchReaders: LPDWORD,
   ) -> LONG;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCardAudit(hContext: SCARDCONTEXT, dwEvent: DWORD) -> LONG;
 }
 #[repr(C)]
@@ -36123,100 +36123,100 @@ pub const tagSERVERCALL_SERVERCALL_REJECTED: tagSERVERCALL = 1;
 pub const tagSERVERCALL_SERVERCALL_RETRYLATER: tagSERVERCALL = 2;
 pub type tagSERVERCALL = ::std::os::raw::c_int;
 pub use self::tagSERVERCALL as SERVERCALL;
-extern "C" {
+unsafe extern "C" {
   pub fn SNB_UserSize(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: ::std::os::raw::c_ulong,
     arg3: *mut SNB,
   ) -> ::std::os::raw::c_ulong;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SNB_UserMarshal(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: *mut ::std::os::raw::c_uchar,
     arg3: *mut SNB,
   ) -> *mut ::std::os::raw::c_uchar;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SNB_UserUnmarshal(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: *mut ::std::os::raw::c_uchar,
     arg3: *mut SNB,
   ) -> *mut ::std::os::raw::c_uchar;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SNB_UserFree(arg1: *mut ::std::os::raw::c_ulong, arg2: *mut SNB);
 }
-extern "C" {
+unsafe extern "C" {
   pub fn STGMEDIUM_UserSize(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: ::std::os::raw::c_ulong,
     arg3: *mut STGMEDIUM,
   ) -> ::std::os::raw::c_ulong;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn STGMEDIUM_UserMarshal(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: *mut ::std::os::raw::c_uchar,
     arg3: *mut STGMEDIUM,
   ) -> *mut ::std::os::raw::c_uchar;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn STGMEDIUM_UserUnmarshal(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: *mut ::std::os::raw::c_uchar,
     arg3: *mut STGMEDIUM,
   ) -> *mut ::std::os::raw::c_uchar;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn STGMEDIUM_UserFree(arg1: *mut ::std::os::raw::c_ulong, arg2: *mut STGMEDIUM);
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SNB_UserSize64(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: ::std::os::raw::c_ulong,
     arg3: *mut SNB,
   ) -> ::std::os::raw::c_ulong;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SNB_UserMarshal64(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: *mut ::std::os::raw::c_uchar,
     arg3: *mut SNB,
   ) -> *mut ::std::os::raw::c_uchar;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SNB_UserUnmarshal64(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: *mut ::std::os::raw::c_uchar,
     arg3: *mut SNB,
   ) -> *mut ::std::os::raw::c_uchar;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SNB_UserFree64(arg1: *mut ::std::os::raw::c_ulong, arg2: *mut SNB);
 }
-extern "C" {
+unsafe extern "C" {
   pub fn STGMEDIUM_UserSize64(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: ::std::os::raw::c_ulong,
     arg3: *mut STGMEDIUM,
   ) -> ::std::os::raw::c_ulong;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn STGMEDIUM_UserMarshal64(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: *mut ::std::os::raw::c_uchar,
     arg3: *mut STGMEDIUM,
   ) -> *mut ::std::os::raw::c_uchar;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn STGMEDIUM_UserUnmarshal64(
     arg1: *mut ::std::os::raw::c_ulong,
     arg2: *mut ::std::os::raw::c_uchar,
     arg3: *mut STGMEDIUM,
   ) -> *mut ::std::os::raw::c_uchar;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn STGMEDIUM_UserFree64(arg1: *mut ::std::os::raw::c_ulong, arg2: *mut STGMEDIUM);
 }
 #[repr(C)]
@@ -42276,16 +42276,16 @@ pub type SFILEREADFILE = ::std::option::Option<
     arg5: LPOVERLAPPED,
   ) -> bool,
 >;
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetArchiveMarkers(pMarkers: PSFILE_MARKERS) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetLocale() -> LCID;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetLocale(lcFileLocale: LCID) -> LCID;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileOpenArchive(
     szMpqName: *const TCHAR,
     dwPriority: DWORD,
@@ -42293,7 +42293,7 @@ extern "C" {
     phMpq: *mut HANDLE,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCreateArchive(
     szMpqName: *const TCHAR,
     dwCreateFlags: DWORD,
@@ -42301,63 +42301,63 @@ extern "C" {
     phMpq: *mut HANDLE,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCreateArchive2(
     szMpqName: *const TCHAR,
     pCreateInfo: PSFILE_CREATE_MPQ,
     phMpq: *mut HANDLE,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetDownloadCallback(
     hMpq: HANDLE,
     DownloadCB: SFILE_DOWNLOAD_CALLBACK,
     pvUserData: *mut ::std::os::raw::c_void,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFlushArchive(hMpq: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCloseArchive(hMpq: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileAddListFile(hMpq: HANDLE, szListFile: *const TCHAR) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileAddListFileEntries(
     hMpq: HANDLE,
     listFileEntries: *mut *const ::std::os::raw::c_char,
     dwEntryCount: DWORD,
   ) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetCompactCallback(
     hMpq: HANDLE,
     CompactCB: SFILE_COMPACT_CALLBACK,
     pvUserData: *mut ::std::os::raw::c_void,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCompactArchive(hMpq: HANDLE, szListFile: *const TCHAR, bReserved: bool) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetMaxFileCount(hMpq: HANDLE) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetMaxFileCount(hMpq: HANDLE, dwMaxFileCount: DWORD) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetAttributes(hMpq: HANDLE) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetAttributes(hMpq: HANDLE, dwFlags: DWORD) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileUpdateFileAttributes(hMpq: HANDLE, szFileName: *const ::std::os::raw::c_char)
     -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileOpenPatchArchive(
     hMpq: HANDLE,
     szPatchMpqName: *const TCHAR,
@@ -42365,13 +42365,13 @@ extern "C" {
     dwFlags: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileIsPatchedArchive(hMpq: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileHasFile(hMpq: HANDLE, szFileName: *const ::std::os::raw::c_char) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileOpenFileEx(
     hMpq: HANDLE,
     szFileName: *const ::std::os::raw::c_char,
@@ -42379,10 +42379,10 @@ extern "C" {
     phFile: *mut HANDLE,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetFileSize(hFile: HANDLE, pdwFileSizeHigh: LPDWORD) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetFilePointer(
     hFile: HANDLE,
     lFilePos: LONG,
@@ -42390,7 +42390,7 @@ extern "C" {
     dwMoveMethod: DWORD,
   ) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileReadFile(
     hFile: HANDLE,
     lpBuffer: *mut ::std::os::raw::c_void,
@@ -42399,10 +42399,10 @@ extern "C" {
     lpOverlapped: LPOVERLAPPED,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCloseFile(hFile: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetFileInfo(
     hMpqOrFile: HANDLE,
     InfoClass: SFileInfoClass,
@@ -42411,16 +42411,16 @@ extern "C" {
     pcbLengthNeeded: LPDWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetFileName(hFile: HANDLE, szFileName: *mut ::std::os::raw::c_char) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFreeFileInfo(
     pvFileInfo: *mut ::std::os::raw::c_void,
     InfoClass: SFileInfoClass,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileExtractFile(
     hMpq: HANDLE,
     szToExtract: *const ::std::os::raw::c_char,
@@ -42428,7 +42428,7 @@ extern "C" {
     dwSearchScope: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetFileChecksums(
     hMpq: HANDLE,
     szFileName: *const ::std::os::raw::c_char,
@@ -42436,27 +42436,27 @@ extern "C" {
     pMD5: *mut ::std::os::raw::c_char,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileVerifyFile(
     hMpq: HANDLE,
     szFileName: *const ::std::os::raw::c_char,
     dwFlags: DWORD,
   ) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileVerifyRawData(
     hMpq: HANDLE,
     dwWhatToVerify: DWORD,
     szFileName: *const ::std::os::raw::c_char,
   ) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSignArchive(hMpq: HANDLE, dwSignatureType: DWORD) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileVerifyArchive(hMpq: HANDLE) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFindFirstFile(
     hMpq: HANDLE,
     szMask: *const ::std::os::raw::c_char,
@@ -42464,13 +42464,13 @@ extern "C" {
     szListFile: *const TCHAR,
   ) -> HANDLE;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFindNextFile(hFind: HANDLE, lpFindFileData: *mut SFILE_FIND_DATA) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFindClose(hFind: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SListFileFindFirstFile(
     hMpq: HANDLE,
     szListFile: *const TCHAR,
@@ -42478,13 +42478,13 @@ extern "C" {
     lpFindFileData: *mut SFILE_FIND_DATA,
   ) -> HANDLE;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SListFileFindNextFile(hFind: HANDLE, lpFindFileData: *mut SFILE_FIND_DATA) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SListFileFindClose(hFind: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileEnumLocales(
     hMpq: HANDLE,
     szFileName: *const ::std::os::raw::c_char,
@@ -42493,7 +42493,7 @@ extern "C" {
     dwSearchScope: DWORD,
   ) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCreateFile(
     hMpq: HANDLE,
     szArchivedName: *const ::std::os::raw::c_char,
@@ -42504,7 +42504,7 @@ extern "C" {
     phFile: *mut HANDLE,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileWriteFile(
     hFile: HANDLE,
     pvData: *const ::std::os::raw::c_void,
@@ -42512,10 +42512,10 @@ extern "C" {
     dwCompression: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFinishFile(hFile: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileAddFileEx(
     hMpq: HANDLE,
     szFileName: *const TCHAR,
@@ -42525,7 +42525,7 @@ extern "C" {
     dwCompressionNext: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileAddFile(
     hMpq: HANDLE,
     szFileName: *const TCHAR,
@@ -42533,7 +42533,7 @@ extern "C" {
     dwFlags: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileAddWave(
     hMpq: HANDLE,
     szFileName: *const TCHAR,
@@ -42542,34 +42542,34 @@ extern "C" {
     dwQuality: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileRemoveFile(
     hMpq: HANDLE,
     szFileName: *const ::std::os::raw::c_char,
     dwSearchScope: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileRenameFile(
     hMpq: HANDLE,
     szOldFileName: *const ::std::os::raw::c_char,
     szNewFileName: *const ::std::os::raw::c_char,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetFileLocale(hFile: HANDLE, lcNewLocale: LCID) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetDataCompression(DataCompression: DWORD) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetAddFileCallback(
     hMpq: HANDLE,
     AddFileCB: SFILE_ADDFILE_CALLBACK,
     pvUserData: *mut ::std::os::raw::c_void,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCompImplode(
     pvOutBuffer: *mut ::std::os::raw::c_void,
     pcbOutBuffer: *mut ::std::os::raw::c_int,
@@ -42577,7 +42577,7 @@ extern "C" {
     cbInBuffer: ::std::os::raw::c_int,
   ) -> ::std::os::raw::c_int;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCompExplode(
     pvOutBuffer: *mut ::std::os::raw::c_void,
     pcbOutBuffer: *mut ::std::os::raw::c_int,
@@ -42585,7 +42585,7 @@ extern "C" {
     cbInBuffer: ::std::os::raw::c_int,
   ) -> ::std::os::raw::c_int;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCompCompress(
     pvOutBuffer: *mut ::std::os::raw::c_void,
     pcbOutBuffer: *mut ::std::os::raw::c_int,
@@ -42596,7 +42596,7 @@ extern "C" {
     nCmpLevel: ::std::os::raw::c_int,
   ) -> ::std::os::raw::c_int;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCompDecompress(
     pvOutBuffer: *mut ::std::os::raw::c_void,
     pcbOutBuffer: *mut ::std::os::raw::c_int,
@@ -42604,7 +42604,7 @@ extern "C" {
     cbInBuffer: ::std::os::raw::c_int,
   ) -> ::std::os::raw::c_int;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCompDecompress2(
     pvOutBuffer: *mut ::std::os::raw::c_void,
     pcbOutBuffer: *mut ::std::os::raw::c_int,
