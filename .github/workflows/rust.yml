@@ -27,7 +27,7 @@ jobs:
         - os: ubuntu-latest
         - os: windows-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
       with:
         submodules: true
     # stormlib-sys links the system zlib and bzip2 on Linux.
