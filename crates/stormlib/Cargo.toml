@@ -10,7 +10,7 @@ edition = "2018"
 stormlib-sys = { path = "../stormlib-sys" }
 bitflags = "2.13"
 libc = "0.2"
-thiserror = "1"
+thiserror = "2"
 
 [target.'cfg(windows)'.dependencies]
 widestring = "0.4"
