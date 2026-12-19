@@ -3,7 +3,7 @@ name = "stormlib-sys"
 version = "0.1.2"
 authors = ["Flux Xu <fluxxu@gmail.com>"]
 build = "build.rs"
-edition = "2018"
+edition = "2024"
 
 [dependencies]
 

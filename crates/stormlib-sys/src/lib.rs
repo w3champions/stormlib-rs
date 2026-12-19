@@ -8,7 +8,8 @@
   clippy::too_many_arguments,
   clippy::unnecessary_cast,
   clippy::useless_transmute,
-  unnecessary_transmutes
+  unnecessary_transmutes,
+  unsafe_op_in_unsafe_fn
 )]
 
 #[cfg(target_os = "windows")]
@@ -18,10 +19,10 @@ include!("./bindings_linux.rs");
 #[cfg(target_os = "macos")]
 include!("./bindings_macos.rs");
 
-extern "C" {
+unsafe extern "C" {
   pub fn SetLastError(dwErrCode: u32);
 }
-extern "C" {
+unsafe extern "C" {
   pub fn GetLastError() -> u32;
 }
 

@@ -663,16 +663,16 @@ pub type SFILEREADFILE = ::std::option::Option<
     arg5: LPOVERLAPPED,
   ) -> bool,
 >;
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetArchiveMarkers(pMarkers: PSFILE_MARKERS) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetLocale() -> LCID;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetLocale(lcFileLocale: LCID) -> LCID;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileOpenArchive(
     szMpqName: *const TCHAR,
     dwPriority: DWORD,
@@ -680,7 +680,7 @@ extern "C" {
     phMpq: *mut HANDLE,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCreateArchive(
     szMpqName: *const TCHAR,
     dwCreateFlags: DWORD,
@@ -688,63 +688,63 @@ extern "C" {
     phMpq: *mut HANDLE,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCreateArchive2(
     szMpqName: *const TCHAR,
     pCreateInfo: PSFILE_CREATE_MPQ,
     phMpq: *mut HANDLE,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetDownloadCallback(
     hMpq: HANDLE,
     DownloadCB: SFILE_DOWNLOAD_CALLBACK,
     pvUserData: *mut ::std::os::raw::c_void,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFlushArchive(hMpq: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCloseArchive(hMpq: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileAddListFile(hMpq: HANDLE, szListFile: *const TCHAR) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileAddListFileEntries(
     hMpq: HANDLE,
     listFileEntries: *mut *const ::std::os::raw::c_char,
     dwEntryCount: DWORD,
   ) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetCompactCallback(
     hMpq: HANDLE,
     CompactCB: SFILE_COMPACT_CALLBACK,
     pvUserData: *mut ::std::os::raw::c_void,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCompactArchive(hMpq: HANDLE, szListFile: *const TCHAR, bReserved: bool) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetMaxFileCount(hMpq: HANDLE) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetMaxFileCount(hMpq: HANDLE, dwMaxFileCount: DWORD) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetAttributes(hMpq: HANDLE) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetAttributes(hMpq: HANDLE, dwFlags: DWORD) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileUpdateFileAttributes(hMpq: HANDLE, szFileName: *const ::std::os::raw::c_char)
     -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileOpenPatchArchive(
     hMpq: HANDLE,
     szPatchMpqName: *const TCHAR,
@@ -752,13 +752,13 @@ extern "C" {
     dwFlags: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileIsPatchedArchive(hMpq: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileHasFile(hMpq: HANDLE, szFileName: *const ::std::os::raw::c_char) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileOpenFileEx(
     hMpq: HANDLE,
     szFileName: *const ::std::os::raw::c_char,
@@ -766,10 +766,10 @@ extern "C" {
     phFile: *mut HANDLE,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetFileSize(hFile: HANDLE, pdwFileSizeHigh: LPDWORD) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetFilePointer(
     hFile: HANDLE,
     lFilePos: LONG,
@@ -777,7 +777,7 @@ extern "C" {
     dwMoveMethod: DWORD,
   ) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileReadFile(
     hFile: HANDLE,
     lpBuffer: *mut ::std::os::raw::c_void,
@@ -786,10 +786,10 @@ extern "C" {
     lpOverlapped: LPOVERLAPPED,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCloseFile(hFile: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetFileInfo(
     hMpqOrFile: HANDLE,
     InfoClass: SFileInfoClass,
@@ -798,16 +798,16 @@ extern "C" {
     pcbLengthNeeded: LPDWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetFileName(hFile: HANDLE, szFileName: *mut ::std::os::raw::c_char) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFreeFileInfo(
     pvFileInfo: *mut ::std::os::raw::c_void,
     InfoClass: SFileInfoClass,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileExtractFile(
     hMpq: HANDLE,
     szToExtract: *const ::std::os::raw::c_char,
@@ -815,7 +815,7 @@ extern "C" {
     dwSearchScope: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileGetFileChecksums(
     hMpq: HANDLE,
     szFileName: *const ::std::os::raw::c_char,
@@ -823,27 +823,27 @@ extern "C" {
     pMD5: *mut ::std::os::raw::c_char,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileVerifyFile(
     hMpq: HANDLE,
     szFileName: *const ::std::os::raw::c_char,
     dwFlags: DWORD,
   ) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileVerifyRawData(
     hMpq: HANDLE,
     dwWhatToVerify: DWORD,
     szFileName: *const ::std::os::raw::c_char,
   ) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSignArchive(hMpq: HANDLE, dwSignatureType: DWORD) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileVerifyArchive(hMpq: HANDLE) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFindFirstFile(
     hMpq: HANDLE,
     szMask: *const ::std::os::raw::c_char,
@@ -851,13 +851,13 @@ extern "C" {
     szListFile: *const TCHAR,
   ) -> HANDLE;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFindNextFile(hFind: HANDLE, lpFindFileData: *mut SFILE_FIND_DATA) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFindClose(hFind: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SListFileFindFirstFile(
     hMpq: HANDLE,
     szListFile: *const TCHAR,
@@ -865,13 +865,13 @@ extern "C" {
     lpFindFileData: *mut SFILE_FIND_DATA,
   ) -> HANDLE;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SListFileFindNextFile(hFind: HANDLE, lpFindFileData: *mut SFILE_FIND_DATA) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SListFileFindClose(hFind: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileEnumLocales(
     hMpq: HANDLE,
     szFileName: *const ::std::os::raw::c_char,
@@ -880,7 +880,7 @@ extern "C" {
     dwSearchScope: DWORD,
   ) -> DWORD;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileCreateFile(
     hMpq: HANDLE,
     szArchivedName: *const ::std::os::raw::c_char,
@@ -891,7 +891,7 @@ extern "C" {
     phFile: *mut HANDLE,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileWriteFile(
     hFile: HANDLE,
     pvData: *const ::std::os::raw::c_void,
@@ -899,10 +899,10 @@ extern "C" {
     dwCompression: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileFinishFile(hFile: HANDLE) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileAddFileEx(
     hMpq: HANDLE,
     szFileName: *const TCHAR,
@@ -912,7 +912,7 @@ extern "C" {
     dwCompressionNext: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileAddFile(
     hMpq: HANDLE,
     szFileName: *const TCHAR,
@@ -920,7 +920,7 @@ extern "C" {
     dwFlags: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileAddWave(
     hMpq: HANDLE,
     szFileName: *const TCHAR,
@@ -929,34 +929,34 @@ extern "C" {
     dwQuality: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileRemoveFile(
     hMpq: HANDLE,
     szFileName: *const ::std::os::raw::c_char,
     dwSearchScope: DWORD,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileRenameFile(
     hMpq: HANDLE,
     szOldFileName: *const ::std::os::raw::c_char,
     szNewFileName: *const ::std::os::raw::c_char,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetFileLocale(hFile: HANDLE, lcNewLocale: LCID) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetDataCompression(DataCompression: DWORD) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SFileSetAddFileCallback(
     hMpq: HANDLE,
     AddFileCB: SFILE_ADDFILE_CALLBACK,
     pvUserData: *mut ::std::os::raw::c_void,
   ) -> bool;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCompImplode(
     pvOutBuffer: *mut ::std::os::raw::c_void,
     pcbOutBuffer: *mut ::std::os::raw::c_int,
@@ -964,7 +964,7 @@ extern "C" {
     cbInBuffer: ::std::os::raw::c_int,
   ) -> ::std::os::raw::c_int;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCompExplode(
     pvOutBuffer: *mut ::std::os::raw::c_void,
     pcbOutBuffer: *mut ::std::os::raw::c_int,
@@ -972,7 +972,7 @@ extern "C" {
     cbInBuffer: ::std::os::raw::c_int,
   ) -> ::std::os::raw::c_int;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCompCompress(
     pvOutBuffer: *mut ::std::os::raw::c_void,
     pcbOutBuffer: *mut ::std::os::raw::c_int,
@@ -983,7 +983,7 @@ extern "C" {
     nCmpLevel: ::std::os::raw::c_int,
   ) -> ::std::os::raw::c_int;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCompDecompress(
     pvOutBuffer: *mut ::std::os::raw::c_void,
     pcbOutBuffer: *mut ::std::os::raw::c_int,
@@ -991,7 +991,7 @@ extern "C" {
     cbInBuffer: ::std::os::raw::c_int,
   ) -> ::std::os::raw::c_int;
 }
-extern "C" {
+unsafe extern "C" {
   pub fn SCompDecompress2(
     pvOutBuffer: *mut ::std::os::raw::c_void,
     pcbOutBuffer: *mut ::std::os::raw::c_int,
