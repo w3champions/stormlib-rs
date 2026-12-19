@@ -23,10 +23,11 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
 
-      # Pinned by ./rust-toolchain.toml. The sha256 covers the full resolved
-      # toolchain bundle (rustc + cargo + rust-std for both targets +
-      # rustfmt + clippy); bumping the channel or targets in the toml will
-      # invalidate this hash and nix will print the new one.
+      # Pinned by ./rust-toolchain.toml. The sha256 is the SRI hash of the channel
+      # manifest, i.e. of https://static.rust-lang.org/dist/channel-rust-<channel>.toml
+      # (openssl dgst -sha256 -binary <file> | base64, prefixed with sha256-), so it
+      # can be computed without nix. Bumping the channel in the toml invalidates it
+      # and nix will also print the new one.
       rustToolchain = fenix.packages.${system}.fromToolchainFile {
         file = ./rust-toolchain.toml;
         sha256 = "sha256-W3A3rtdDaQW5yOvFr5JVTfngRUCKKUqPCPIW/3aH0nM=";
