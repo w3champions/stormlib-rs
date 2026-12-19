@@ -228,9 +228,7 @@ dependencies = [
 name = "stormlib-sys"
 version = "0.1.2"
 dependencies = [
- "bitflags",
  "cmake",
- "libc",
 ]
 
 [[package]]

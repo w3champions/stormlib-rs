@@ -6,8 +6,6 @@ build = "build.rs"
 edition = "2018"
 
 [dependencies]
-libc = "0.2.155"
-bitflags = "2.13"
 
 [build-dependencies]
 cmake = "0.1.49"
